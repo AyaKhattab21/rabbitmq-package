@@ -1,19 +1,11 @@
 import { Module, DynamicModule, Global } from '@nestjs/common';
-import { ConnectionService } from '../../connection.service';
 import { PublisherService } from './publisher.service';
+import { ConnectionModule } from '../connection/connection.module';
 
 @Global()
-@Module({})
-export class PublisherModule {
-  static register(): DynamicModule {
-    return {
-      module: PublisherModule,
-      providers: [
-        ConnectionService,
-        PublisherService,
-        { provide: 'RABBIT_URI', useValue: ['amqp://localhost'] },
-      ],
-      exports: [PublisherService],
-    };
-  }
-}
+@Module({
+  imports: [ConnectionModule.register()],
+  providers: [PublisherService],
+  exports: [PublisherService],
+})
+export class PublisherModule {}
